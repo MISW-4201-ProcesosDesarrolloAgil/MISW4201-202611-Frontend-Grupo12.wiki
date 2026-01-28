@@ -1,0 +1,1 @@
+Esta sección contiene documentos respecto a requerimientos estructurados como: historias de usuario, definición de reglas de negocio, mockups y en algunos casos prototipos. La información debe estar organizada por sprints.
