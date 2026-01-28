@@ -1,0 +1,1 @@
+El objetivo de esta sección es proveer información útil para que los desarrolladores entiendan el sistema, contiene artefactos como la arquitectura técnica, la arquitectura de negocio y requerimientos de alto nivel.
