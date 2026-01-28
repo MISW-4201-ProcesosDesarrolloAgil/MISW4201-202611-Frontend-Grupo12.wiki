@@ -1,0 +1,1 @@
+Esta sección contiene información para el usuario sobre el uso, configuración y demás operaciones del software en construcción. Se deben almacenar y versionar documentos tales como: Manuales de referencia, Manuales de Usuario, Manuales de Instalación y Configuración y Material de entrenamiento.
