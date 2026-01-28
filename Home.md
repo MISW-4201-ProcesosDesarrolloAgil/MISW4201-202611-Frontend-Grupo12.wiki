@@ -5,6 +5,13 @@ Sofia Vasquez - s.vasquezt@uniandes.edu.co
 
 Isabella Caputi - i.caputi@uniades.edu.co
 
+ Nombres | Email | Github | Rol
+ -- | -- | -- | --
+... | ... | ... | Product Owner
+... | ... | ... | Scrum Master
+Sofia Vasquez | s.vasquezt@uniandes.edu.co | sofiavasqueztoro | Desarrollador
+Isabella Caputi | i.caputi@uniandes.edu.co | ... | Desarrollador
+
 
 ## Enlaces a Tableros:
 
