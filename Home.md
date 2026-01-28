@@ -7,7 +7,7 @@ Welcome to the MISW4201-202611-Frontend-Grupo12 wiki!
 ... | ... | ... | Product Owner
 ... | ... | ... | Scrum Master
 Sofia Vasquez | s.vasquezt@uniandes.edu.co | sofiavasqueztoro | Desarrollador
-Isabella Caputi | i.caputi@uniandes.edu.co | ... | Desarrollador
+Isabella Caputi | i.caputi@uniandes.edu.co | IsabellaCaputi| Desarrollador
 
 
 ## Enlaces a Tableros:
