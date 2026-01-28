@@ -8,6 +8,6 @@ Isabella Caputi - i.caputi@uniades.edu.co
 
 ## Enlaces a Tableros:
 
-Jira
+[Jira](https://uniandes-team-oyx2kp4g.atlassian.net/?continue=https%3A%2F%2Funiandes-team-oyx2kp4g.atlassian.net%2Fwelcome%2Fsoftware%3FprojectId%3D10001&atlOrigin=eyJpIjoiYWY3N2M0ZGU1ZTFmNDZiODkyNDRjMDZiZGMwZjA3ZmYiLCJwIjoiamlyYS1zb2Z0d2FyZSJ9)
 
 Miro
