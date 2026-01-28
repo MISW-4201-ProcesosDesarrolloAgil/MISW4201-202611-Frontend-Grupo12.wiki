@@ -1,0 +1,1 @@
+Esta sección está diseñada para almacenar y versionar las evidencias de la realización de las actividades de seguimiento y control del proyecto. Ej. Sprint Review, Sprint Retrospective, Daily Meeting, Burndown, Canvas, informes de control, gestión de cambios. La información debe estar organizada por sprints.
