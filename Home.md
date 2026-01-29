@@ -2,7 +2,7 @@
 
  Nombres | Email | Github | Rol
  -- | -- | -- | --
-Andres Ospina| al.ospinar1@uniandes.edu.co | alospinar| Product Owner
+Andres Ospina| al.ospinar1@uniandes.edu.co | alospinar| Rep.Product Owner
 ... | ... | ... | Scrum Master
 Sofia Vasquez | s.vasquezt@uniandes.edu.co | sofiavasqueztoro | Desarrollador
 Isabella Caputi | i.caputi@uniandes.edu.co | IsabellaCaputi| Desarrollador
