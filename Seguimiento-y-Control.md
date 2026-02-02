@@ -18,19 +18,30 @@ A continuación se propone un flujo de trabajo base para el desarrollo del proye
   
 |Nombre rama   |Propósito   |
 |---|---|
-|Master / Main   | Esta rama contiene el paquete de funcionalidades entregadas al cliente.   |
+|Main   | Esta rama contiene el paquete de funcionalidades entregadas al cliente.   |
 |Release   | Esta rama contiene el paquete de funcionalidades listas para ser entregadas al cliente, aqui se pueden realizar ajustes menores a la funcionalidad, pruebas o documentación de código.   |
 |Desarrollo   | En esta rama se integran los cambios desarrollados en cada feature. |
 |Features   | Cada rama feature contiene la implementaciÃ³n de una funcionalidad o historia de usuario. |
 
 ### Flujo
 ---
+<img width="1291" height="908" alt="image" src="https://github.com/user-attachments/assets/df8aa583-e15c-47b0-8805-20cd8cf1de15" />
+
   
 ### Acuerdos
 ---
   
 Indicar los acuerdos del equipo para uso de los repositorios y ramas. Incluir acciones como creación y clonación de repositorios, actualizaciones e integraciones (mezclas).
 
-|Acción   |Quien   |Cuando   |Donde   |
-|---|---|---|---|
-|<<Acción    >>   |<< Quien    >>  |<< Cuando >>   |<< Donde >>   |
+Acción | Quién | Cuándo | Dónde
+-- | -- | -- | --
+Creación de ramas Feature | Integrante responsable de la historia de usuario | Al iniciar el desarrollo de una nueva HU | Repositorio Git – rama Feature
+Apertura de Pull Request de Feature a Desarrollo | Desarrollador de la funcionalidad | Una vez finalizado el desarrollo y verificadas las pruebas básicas | Pull Request hacia rama Desarrollo
+Integración de Feature en Desarrollo | Equipo de desarrollo | Cuando el Pull Request no presenta conflictos ni errores en las validaciones automáticas | Rama Desarrollo
+Solicitud de Pull Request de Desarrollo a Release | Scrum Master - Danny Javier Vasquez Ceron | Al cierre del sprint, cuando todas las funcionalidades estén integradas y validadas | Rama Release
+Integración de Release a Main | Scrum Master - Danny Javier Vasquez Ceron | Tras la aprobación del incremento en la Sprint Review | Rama Main
+Sincronización de la rama Desarrollo | Todo el equipo | Antes de crear o continuar una rama Feature | Rama Desarrollo
+Gestión de conflictos de código | Desarrollador de la Feature | Durante la creación del Pull Request si se detectan conflictos | Rama Feature
+Clonación y actualización de repositorios | Integrantes del equipo | Al inicio del proyecto o cuando se requiera actualizar el entorno local | Entorno local
+Verificación de calidad previa al Pull Request | Desarrollador | Antes de enviar cambios a Desarrollo | Ambiente local y herramientas de pruebas
+
