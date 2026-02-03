@@ -15,6 +15,10 @@ Isabella Caputi | i.caputi@uniandes.edu.co | IsabellaCaputi| Desarrollador
 ### [Historias de Usuarios](https://uniandes-team-oyx2kp4g.atlassian.net/jira/software/c/projects/PKC/boards/2/backlog?epics=visible)
 
 ## Semana 3
+### [Alistamiento del ambiente de desarrollo](https://github.com/MISW-4201-ProcesosDesarrolloAgil/MISW4201-202611-Frontend-Grupo12/wiki/Seguimiento-y-Control)
+### [Detalle de Historias de usuario](https://uniandes-team-oyx2kp4g.atlassian.net/jira/software/c/projects/PKC/boards/2/backlog?epics=visible&issueParent=10144%2C10145%2C10146%2C10217%2C10149%2C10148%2C10147%2C10037&selectedIssue=PKC-70)
+### [Estrategia de arquitectura](https://uniandes-my.sharepoint.com/:w:/g/personal/s_vasquezt_uniandes_edu_co/IQDNZu9vCopSQ6DIhJhHhAYqAZibypgj8eWJ6P4OvRhjHAU?e=rzUURK)
+### Estimación y planeación
 ### [Riesgos](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQCjTwYqUHBLQ6UFSexHfodkAUV2YdveEJY41VJkbh91wbY?e=sZxOKv)
 
 # Enlaces a Tableros:
