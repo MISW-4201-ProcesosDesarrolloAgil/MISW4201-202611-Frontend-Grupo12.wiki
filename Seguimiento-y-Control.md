@@ -45,3 +45,7 @@ Gestión de conflictos de código | Desarrollador de la Feature | Durante la cre
 Clonación y actualización de repositorios | Integrantes del equipo | Al inicio del proyecto o cuando se requiera actualizar el entorno local | Entorno local
 Verificación de calidad previa al Pull Request | Desarrollador | Antes de enviar cambios a Desarrollo | Ambiente local y herramientas de pruebas
 
+
+# Riesgos
+[Link](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQCjTwYqUHBLQ6UFSexHfodkAUV2YdveEJY41VJkbh91wbY?e=sZxOKv)
+
