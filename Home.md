@@ -14,6 +14,8 @@ Isabella Caputi | i.caputi@uniandes.edu.co | IsabellaCaputi| Desarrollador
 ### [Canvas del grupo](https://miro.com/welcomeonboard/MVFnQ0NwbWExL0JRSHdMWU43YUxkcE1jdit1QVBaVFJuTURRNElteDgyaXhvOWorQkZENE9PL002U2QyZ3FOUWdHbExCak9LZm8zcFJodFN0YmdYTTB4Z1lKTFhXTzNQbHBGTXRJa28wdWFybllwQ2YzTmozYTAxYVJmRjlmUEN3VHhHVHd5UWtSM1BidUtUYmxycDRnPT0hdjE=?share_link_id=262579236555)
 ### [Historias de Usuarios](https://uniandes-team-oyx2kp4g.atlassian.net/jira/software/c/projects/PKC/boards/2/backlog?epics=visible)
 
+## Semana 3
+### [Riesgos](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQCjTwYqUHBLQ6UFSexHfodkAUV2YdveEJY41VJkbh91wbY?e=sZxOKv)
 
 # Enlaces a Tableros:
 
