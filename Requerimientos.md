@@ -17,7 +17,8 @@ PKC-16 | Gestionar Mantenimiento |Recordatorios de mantenimiento | Isabella | Da
 PKC-19 | Gestionar Mantenimiento |Asignar responsable al mantenimiento | Isabella | Danny
 PKC-14 | Gestionar Mantenimiento |Ver lista de mantenimientos | Isabella | Danny
 PKC-20 | Gestionar Mantenimiento |Ver historial de mantenimientos | Isabella | Danny
-PKC-4 | Gestionar Propiedades |Crear propiedad | Danny | Isabella
-PKC-5 |  Gestionar Propiedades |Ver listado de propiedades | Danny | Isabella
-PKC-6 |  Gestionar Propiedades |Editar propiedad | Danny | Isabella
-PKC-7 |  Gestionar Propiedades |Inactivar propiedad | Danny | Isabella
+PKC-45 | Gestionar Propiedades |Crear propiedad | Danny | Isabella
+PKC-37 |  Gestionar Propiedades |Ver listado de propiedades | Danny | Isabella
+PKC-38 |  Gestionar Propiedades |Editar propiedad | Danny | Isabella
+PKC-39 |  Gestionar Propiedades |Inactivar propiedad | Danny | Isabella
+PKC-44 |  Gestionar Propiedades |Definir disponibilidad | Danny | Isabella
