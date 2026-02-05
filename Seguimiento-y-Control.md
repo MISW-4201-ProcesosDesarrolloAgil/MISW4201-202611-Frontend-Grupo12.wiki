@@ -11,7 +11,6 @@ A continuación se propone un flujo de trabajo base para el desarrollo del proye
 |MISW4201-202611-Frontend-Grupo12   |[Ubicación](https://github.com/MISW-4201-ProcesosDesarrolloAgil/MISW4201-202611-Frontend-Grupo12) | Gestionar los cambios y avances del código para el FrontEnd  |
 |MISW4201-202611-Backend-Grupo12   |[Ubicación](https://github.com/MISW-4201-ProcesosDesarrolloAgil/MISW4201-202611-Backend-Grupo12) |Gestionar los cambios y avances del código para el BackEnd |
 
-
   
 ### Ramas
 ---
@@ -49,3 +48,5 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 # Riesgos
 [Link](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQCjTwYqUHBLQ6UFSexHfodkAUV2YdveEJY41VJkbh91wbY?e=sZxOKv)
 
+# Estimación del product backlog
+[Video de reunion](url)
