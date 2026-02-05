@@ -49,4 +49,4 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 [Link](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQCjTwYqUHBLQ6UFSexHfodkAUV2YdveEJY41VJkbh91wbY?e=sZxOKv)
 
 # Estimación del product backlog
-[Video de reunion](url)
+[Video de reunion](https://drive.google.com/file/d/1C1U7EA-0PIIuMwy-B8axFEJUq5kwNPjF/view?usp=sharing)
