@@ -18,7 +18,7 @@ Isabella Caputi | i.caputi@uniandes.edu.co | IsabellaCaputi| Desarrollador
 ### [Alistamiento del ambiente de desarrollo](https://github.com/MISW-4201-ProcesosDesarrolloAgil/MISW4201-202611-Frontend-Grupo12/wiki/Seguimiento-y-Control)
 ### [Detalle de Historias de usuario](https://uniandes-team-oyx2kp4g.atlassian.net/jira/software/c/projects/PKC/boards/2/backlog?epics=visible&issueParent=10144%2C10145%2C10146%2C10217%2C10149%2C10148%2C10147%2C10037&selectedIssue=PKC-70)
 ### [Estrategia de arquitectura](https://uniandes-my.sharepoint.com/:w:/g/personal/s_vasquezt_uniandes_edu_co/IQDNZu9vCopSQ6DIhJhHhAYqAZibypgj8eWJ6P4OvRhjHAU?e=rzUURK)
-###  [Estimación y planeación](https://uniandes-my.sharepoint.com/:x:/r/personal/s_vasquezt_uniandes_edu_co/Documents/[HPjRF09AQYq40RdPQLGKcA_4c6eb374d71f48bdbe1650cabc0688f1_MISW-DA-CalculoVelocidad.xlsx](https://uniandes-my.sharepoint.com/:x:/r/personal/s_vasquezt_uniandes_edu_co/Documents/HPjRF09AQYq40RdPQLGKcA_4c6eb374d71f48bdbe1650cabc0688f1_MISW-DA-CalculoVelocidad.xlsx?d=w445c8edf207d44599c3250f6ebebd91a&csf=1&web=1&e=wrxKOI)?d=w445c8edf207d44599c3250f6ebebd91a&csf=1&web=1&e=wrxKOI)
+###  [Estimación y planeación](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQDgKkO4lQqiToL7UhjOO0CHAbSkVQ4347e8-aEhy4cpI7E?e=POHpVv)
 ### [Riesgos](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQCjTwYqUHBLQ6UFSexHfodkAUV2YdveEJY41VJkbh91wbY?e=sZxOKv)
 
 # Enlaces a Tableros:
