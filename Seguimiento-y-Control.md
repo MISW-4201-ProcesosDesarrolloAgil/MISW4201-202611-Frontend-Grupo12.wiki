@@ -50,3 +50,6 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 
 # Estimación del product backlog
 [Video de reunion](https://drive.google.com/file/d/1C1U7EA-0PIIuMwy-B8axFEJUq5kwNPjF/view?usp=sharing)
+
+# Sprint 1. Planeación
+[Video de reunion](https://drive.google.com/drive/folders/1Y15_LOUn0-V9iHxzX2GdaPB3tdVBG1oU)
