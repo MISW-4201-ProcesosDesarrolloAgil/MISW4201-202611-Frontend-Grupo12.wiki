@@ -59,5 +59,5 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 
 # Segunda semana del Sprint 1 (Semana 5)
 [Daily Meeting 1](https://drive.google.com/file/d/1pFUvCmjlzEKTZmTJO0qemHsRlXqrcuN6/view?usp=sharing)
-
+[Daily Meeting 2](https://drive.google.com/file/d/19iPPSgA_oVLIOSGMa28o6CquRreTcDEc/view?usp=sharing)
 
