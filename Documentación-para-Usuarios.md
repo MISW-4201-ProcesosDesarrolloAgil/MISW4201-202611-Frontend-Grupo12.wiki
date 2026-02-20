@@ -1,1 +1,120 @@
 Esta sección contiene información para el usuario sobre el uso, configuración y demás operaciones del software en construcción. Se deben almacenar y versionar documentos tales como: Manuales de referencia, Manuales de Usuario, Manuales de Instalación y Configuración y Material de entrenamiento.
+
+# Documentación Sprint 1
+## HU 70: Navegar en una sola página (SPA)
+**Tareas Asociadas:** PKC-77, PKC-78, PKC-79, PKC-80, PKC-81
+## 1. Descripción de la HU
+
+**Como** usuario administrador  
+**Quiero** poder navegar sin recargar la página  
+**Para** cambiar entre módulos (Propiedades, Reservas, Movimientos) de manera más fluida
+
+## 2. Criterios de Aceptación (Resultados)
+
+| Criterio | Estado | Evidencia |
+|----------|--------|-----------|
+| Al cambiar entre módulos, la página no se recarga | CUMPLIDO | Test E2E verifica `performance.getEntriesByType('navigation')` (no aumenta) |
+| La navegación se realiza mediante Angular Router | CUMPLIDO | `routerLink` en todos los templates, sin `href="/..."` |
+| Cambio de módulo < 1 segundo en condiciones normales | CUMPLIDO | `console.time/timeEnd` mide cada navegación |
+| La sesión del usuario se mantiene activa | CUMPLIDO | `token` en `sessionStorage` persiste; no se borra en navegación |
+| Los datos no se pierden al cambiar módulos | CUMPLIDO | `activePropiedadId` guardada en `sessionStorage` |
+| No se solicita login nuevamente si la sesión es válida | CUMPLIDO | `authGuard` valida `token` sin re-login |
+| El menú de navegación es visible desde cualquier módulo | CUMPLIDO | `SidebarComponent` en `AppComponent` (persistente) |
+| El módulo activo se resalta en el menú | CUMPLIDO | `routerLinkActive="active"` + CSS `.active` |
+| La navegación no interrumpe acciones del usuario | CUMPLIDO | Sin desmontar componentes innecesariamente |
+| Manejo claro de errores al cargar módulos | CUMPLIDO | Toast amigable + `NavigationError` listener |
+| Errores aislados (no bloquean otras rutas) | CUMPLIDO | Guard y error handler no afectan navegación general |
+| Compatible con navegadores modernos (Chrome, Firefox) | CUMPLIDO | Test E2E con Cypress |
+| Sin errores de recarga completa en consola | CUMPLIDO | Verificado en logs de `console.time` |
+
+
+## 3. Decisiones Técnicas
+
+### 3.1 Arquitectura de Navegación
+
+**Decisión:** Usar `Angular Router` con lazy loading y preloading.
+
+**Justificación:**
+- Angular Router es el estándar en Angular para SPA.
+- Lazy loading optimiza el bundle inicial.
+- `PreloadAllModules` precarga módulos en background (mejora UX).
+
+### 3.2 Sesión Activa
+
+**Decisión:** Mantener token en `sessionStorage` y validarlo con guard + interceptor.
+
+**Justificación:**
+- El login no debe limpiar la sesion si ya existe un token válido.
+- El `authInterceptor` añade el token automáticamente a cada request.
+- El `authGuard` bloquea rutas protegidas sin token.
+
+### 3.3 Menú Persistente y Activo
+
+**Decisión:** Colocar `SidebarComponent` en `AppComponent` (root layout) y marcar enlaces activos con `routerLinkActive`.
+
+**Justificación:**
+- El sidebar nunca se desmonta, permanece en pantalla.
+- `routerLinkActive="active"` resalta automáticamente el enlace de la ruta actual.
+- El contexto de propiedad se guarda en `sessionStorage.activePropiedadId` para navegar hacia Reservas/Movimientos.
+
+
+### 3.4 Reemplazo de Enlaces
+
+**Decisión:** Cambiar todos los `href="/..."` por `[routerLink]`.
+
+**Justificación:**
+- Los `href` causan full-page reload.
+- `[routerLink]` dispara navegación interna sin reload.
+
+**Cambios realizados:**
+| Archivo | Cambio |
+|---------|--------|
+| `usuario-login.component.html` | `href="/registro"` → `[routerLink]="['/registro']"` |
+| `usuario-registro.component.html` | `href="/"` → `[routerLink]="['/']"` |
+| `encabezado.component.html` | `href="/propiedades"` y `href="/"` → `[routerLink]` |
+| `propiedad-lista.component.html` | `href="/propiedades/{{id}}/reservas"` → `[routerLink]` dinámico |
+
+### 3.5 Medición de Tiempo de Navegación
+
+**Decisión:** Usar `console.time/timeEnd` en el listener de `NavigationStart/NavigationEnd`.
+
+**Justificación:**
+- Es lightweight y no requiere librerías externas.
+- Visible en DevTools Console para debugging.
+- Permite validar que cambios < 1 segundo.
+
+
+### 3.6 Manejo de Errores de Navegación
+
+**Decisión:** Escuchar `NavigationError` en root component y mostrar toast amigable.
+
+**Justificación:**
+- Centraliza el manejo de errores.
+- No bloquea la navegación en otros módulos.
+- Mensaje claro al usuario sin errores en consola.
+
+### 3.7 E2E Testing con Cypress
+
+**Decisión:** Implementar test E2E que valide navegación sin reload y sesión activa.
+
+**Justificación:**
+- Cypress es estándar para E2E en Angular moderno.
+- Verifica el comportamiento real del usuario.
+- Posibilidad de medir performance desde el navegador.
+
+**Casos de prueba:**
+1. Login exitoso → redirige a `/propiedades`
+2. Token presente en `sessionStorage`
+3. Sidebar visible y con enlaces activos
+4. Click en propiedad → navega a `/propiedades/:id/reservas` sin reload
+5. Token sigue presente
+6. Click en Movimientos → navega a `/propiedades/:id/movimientos`
+7. Verificar que `performance.getEntriesByType('navigation')` no aumenta (sin reload)
+
+
+## 4. Evidencias de Prueba
+
+### 4.1 Test E2E Exitoso
+
+<img width="1177" height="412" alt="image" src="https://github.com/user-attachments/assets/72e7ca90-3ef1-4401-8710-318577db9c83" />
+
