@@ -124,14 +124,14 @@ Esta sección contiene información para el usuario sobre el uso, configuración
 **Tareas Asociadas:** PKC-82, PKC-83, PKC-84, PKC-85, PKC-87
 
 
-1. Descripción de la HU
+## 1. Descripción de la HU
 
 Como usuario administrador
 Quiero visualizar las secciones en el menú principal
 Para acceder fácilmente a los distintos módulos
 
 
-2. Criterios de Aceptación (Resultados)
+## 2. Criterios de Aceptación (Resultados)
 
 | Criterio | Estado | Evidencia |
 |---|---:|---|
@@ -150,29 +150,79 @@ Para acceder fácilmente a los distintos módulos
 | No se generan errores en consola relacionados con la navegación del menú. | CUMPLIDO | E2E stubs `console.error` y verifica que no se llame durante la navegación |
 
 
-3. Decisiones Técnicas (resumen)
-
 ### 3.1 Arquitectura
 
-Se usa Angular Router (SPA) con rutas protegidas por `authGuard`. El `SidebarComponent` permanece en `AppComponent` para persistencia visual.
+**Decisión:** Utilizar arquitectura SPA con Angular Router y mantener el `SidebarComponent` declarado en el `AppComponent` como componente persistente.
 
-### 3.2 Implementación de enlaces
+**Justificación:**
 
-Se utilizan `routerLink` y `routerLinkActive` para navegación interna y resalte del elemento activo; se eliminaron `href="/..."` para evitar recargas completas.
-
-
-4. Pruebas propuestas y evidencia
-
-Se añadieron pruebas E2E de ejemplo en Cypress para validar los criterios principales: menú visible tras login, secciones presentes, navegación SPA sin reload, elemento activo y ausencia de errores en consola.
-
-**Archivo de prueba:** `cypress/e2e/pk71.cy.ts`
+* Angular Router es el estándar para aplicaciones SPA en Angular.
+* Permite navegación fluida sin recarga de página.
+* El sidebar permanece visible en todos los módulos.
+* Garantiza persistencia y estabilidad visual del menú.
 
 ---
 
-5. Evidencias de pruebas Cypress
+### 3.2 Implementación de Enlaces
 
+**Decisión:** Usar `routerLink` y `routerLinkActive` en lugar de enlaces tradicionales `href`.
+
+**Justificación:**
+
+* Los `href` generan full-page reload.
+* `routerLink` permite navegación interna sin recarga.
+* `routerLinkActive` resalta automáticamente el módulo activo.
+* Mantiene coherencia con el comportamiento esperado de una SPA.
 
 ---
+
+### 3.3 Posicionamiento del Menú
+
+**Decisión:** Definir el sidebar con `position: fixed` dentro del layout principal.
+
+**Justificación:**
+
+* Mantiene la posición del menú durante la navegación.
+* Evita cambios visuales inesperados.
+* Mejora la usabilidad al conservar referencia espacial constante.
+
+---
+
+### 3.4 Gestión de Roles
+
+**Decisión:** Mostrar las secciones habilitadas según el rol administrador mediante configuración del menú y protección con `authGuard`.
+
+**Justificación:**
+
+* Garantiza que solo usuarios autorizados visualicen los módulos correspondientes.
+* Refuerza principios de seguridad y control de acceso.
+* Alinea la interfaz con el rol autenticado.
+
+---
+
+## 5. E2E Testing con Cypress
+
+**Decisión:** Implementar test E2E que valide el comportamiento del menú principal y la navegación sin recarga.
+
+**Justificación:**
+
+* Cypress es estándar para E2E en Angular moderno.
+* Verifica el comportamiento real del usuario.
+* Permite validar que la navegación sea SPA (sin reload).
+* Detecta errores en consola durante la interacción.
+
+**Casos de prueba:**
+
+1. Menú visible después del login.
+2. Secciones requeridas visibles (Dashboard, Propiedades, Reservas, Movimientos).
+3. Click en sección → navegación correcta al módulo.
+4. Navegación sin recarga de página.
+5. Elemento activo resaltado con clase `active`.
+6. No se generan errores en consola durante la navegación.
+
+---
+
+
 
 
 
