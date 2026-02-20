@@ -123,14 +123,14 @@ Esta sección contiene información para el usuario sobre el uso, configuración
 
 **Tareas Asociadas:** PKC-82, PKC-83, PKC-84, PKC-85, PKC-87
 
-
+---
 ## 1. Descripción de la HU
 
 Como usuario administrador
 Quiero visualizar las secciones en el menú principal
 Para acceder fácilmente a los distintos módulos
 
-
+---
 ## 2. Criterios de Aceptación (Resultados)
 
 | Criterio | Estado | Evidencia |
@@ -149,7 +149,7 @@ Para acceder fácilmente a los distintos módulos
 | El menú funciona correctamente en navegadores modernos. | CUMPLIDO | Tests manuales y E2E en Chrome/Firefox recomendados |
 | No se generan errores en consola relacionados con la navegación del menú. | CUMPLIDO | E2E stubs `console.error` y verifica que no se llame durante la navegación |
 
-
+---
 ### 3.1 Arquitectura
 
 **Decisión:** Utilizar arquitectura SPA con Angular Router y mantener el `SidebarComponent` declarado en el `AppComponent` como componente persistente.
