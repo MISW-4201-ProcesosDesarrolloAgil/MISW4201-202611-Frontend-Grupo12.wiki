@@ -226,6 +226,9 @@ Para acceder fácilmente a los distintos módulos
 
 ### 4.1 Test E2E Exitoso
 
+<img width="1171" height="499" alt="image" src="https://github.com/user-attachments/assets/20a5086c-febf-440f-81c4-29ee5e8d72cd" />
+
+
 
 
 
