@@ -119,8 +119,6 @@ Esta sección contiene información para el usuario sobre el uso, configuración
 <img width="1177" height="412" alt="image" src="https://github.com/user-attachments/assets/72e7ca90-3ef1-4401-8710-318577db9c83" />
 
 
-
-
 ## HU PK71: Ver secciones en menú principal
 
 **Tareas Asociadas:** PKC-82, PKC-83, PKC-84, PKC-85, PKC-87
