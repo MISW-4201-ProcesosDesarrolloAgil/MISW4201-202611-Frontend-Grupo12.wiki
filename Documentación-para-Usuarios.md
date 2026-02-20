@@ -200,7 +200,7 @@ Para acceder fácilmente a los distintos módulos
 
 ---
 
-## 5. E2E Testing con Cypress
+### 3.5. E2E Testing con Cypress
 
 **Decisión:** Implementar test E2E que valide el comportamiento del menú principal y la navegación sin recarga.
 
@@ -221,6 +221,11 @@ Para acceder fácilmente a los distintos módulos
 6. No se generan errores en consola durante la navegación.
 
 ---
+
+## 4. Evidencias de Prueba
+
+### 4.1 Test E2E Exitoso
+
 
 
 
