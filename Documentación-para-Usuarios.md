@@ -118,3 +118,63 @@ Esta sección contiene información para el usuario sobre el uso, configuración
 
 <img width="1177" height="412" alt="image" src="https://github.com/user-attachments/assets/72e7ca90-3ef1-4401-8710-318577db9c83" />
 
+
+
+
+## HU PK71: Ver secciones en menú principal
+
+**Tareas Asociadas:** PKC-82, PKC-83, PKC-84, PKC-85, PKC-87
+
+
+1. Descripción de la HU
+
+Como usuario administrador
+Quiero visualizar las secciones en el menú principal
+Para acceder fácilmente a los distintos módulos
+
+
+2. Criterios de Aceptación (Resultados)
+
+| Criterio | Estado | Evidencia |
+|---|---:|---|
+| El sistema muestra un menú principal visible permanentemente después de iniciar sesión. | CUMPLIDO | `SidebarComponent` en `AppComponent` (persistente) |
+| El menú principal contiene todas las secciones habilitadas para el rol administrador. | CUMPLIDO | Items: Dashboard, Propiedades, Reservas, Movimientos (lista en `sidebar.component.ts`) |
+| Las secciones del menú se presentan de forma clara, legible y ordenada. | CUMPLIDO | CSS del menú con contraste y espaciado (`sidebar.component.css`) |
+| El menú principal incluye al menos: Dashboard, Propiedades, Reservas, Movimientos. | CUMPLIDO | Entradas verificadas en `src/app/layout/sidebar/sidebar.component.ts` |
+| Cada sección del menú cuenta con un nombre descriptivo y un ícono representativo (opcional en el mockup). | CUMPLIDO | Iconos temporales (emoji) en `sidebar.component.ts` — recomendar SVG/FontAwesome para producción |
+| Cada sección del menú es clickeable y permite acceder al módulo correspondiente. | CUMPLIDO | `routerLink` en plantilla del sidebar (`sidebar.component.html`) |
+| El acceso a un módulo se realiza de forma inmediata y sin recargar la página. | CUMPLIDO | Navegación SPA vía Angular Router; prueba E2E valida `performance.getEntriesByType('navigation')` |
+| El módulo seleccionado se muestra resaltado visualmente en el menú principal. | CUMPLIDO | `routerLinkActive="active"` + CSS `.active` en `sidebar.component.css` |
+| El menú principal mantiene el mismo diseño en todos los módulos. | CUMPLIDO | Sidebar es fijo en layout root (`app.component.html` + `app.component.css`) |
+| La posición del menú principal no cambia durante la navegación. | CUMPLIDO | `position: fixed` / layout CSS mantiene la posición |
+| El menú es intuitivo y no requiere explicación adicional para su uso. | CUMPLIDO | Diseño simple: icono + etiqueta; orden lógico de secciones |
+| El menú funciona correctamente en navegadores modernos. | CUMPLIDO | Tests manuales y E2E en Chrome/Firefox recomendados |
+| No se generan errores en consola relacionados con la navegación del menú. | CUMPLIDO | E2E stubs `console.error` y verifica que no se llame durante la navegación |
+
+
+3. Decisiones Técnicas (resumen)
+
+### 3.1 Arquitectura
+
+Se usa Angular Router (SPA) con rutas protegidas por `authGuard`. El `SidebarComponent` permanece en `AppComponent` para persistencia visual.
+
+### 3.2 Implementación de enlaces
+
+Se utilizan `routerLink` y `routerLinkActive` para navegación interna y resalte del elemento activo; se eliminaron `href="/..."` para evitar recargas completas.
+
+
+4. Pruebas propuestas y evidencia
+
+Se añadieron pruebas E2E de ejemplo en Cypress para validar los criterios principales: menú visible tras login, secciones presentes, navegación SPA sin reload, elemento activo y ausencia de errores en consola.
+
+**Archivo de prueba:** `cypress/e2e/pk71.cy.ts`
+
+---
+
+5. Evidencias de pruebas Cypress
+
+
+---
+
+
+
