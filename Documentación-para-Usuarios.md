@@ -225,6 +225,7 @@ Para acceder fácilmente a los distintos módulos
 ## 4. Evidencias de Prueba
 
 ### 4.1 Test E2E Exitoso
+<img width="1353" height="1467" alt="image" src="https://github.com/user-attachments/assets/1f88e971-c9a6-4dc4-ae9d-9e7b8453b38a" />
 
 <img width="1171" height="499" alt="image" src="https://github.com/user-attachments/assets/20a5086c-febf-440f-81c4-29ee5e8d72cd" />
 
