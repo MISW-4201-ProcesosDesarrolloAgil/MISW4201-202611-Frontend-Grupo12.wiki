@@ -72,4 +72,5 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 
 ## Demo Sprint 1
 [Presentación](https://www.canva.com/design/DAHB4Lw26FA/Ye7NVaSU7QTi3qlD_lxP4w/edit?utm_content=DAHB4Lw26FA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+[Grabación Demo](https://uniandes-my.sharepoint.com/:v:/g/personal/f_gomezs_uniandes_edu_co/IQA_ZEjyQtByQrS2C1iF1yzwAYWCHEWvoz2yraSo03-ZstU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=ZbrV5J)
 
