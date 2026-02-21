@@ -66,5 +66,5 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 
 [Link del Miro](https://miro.com/app/board/uXjVG8kQUQA=/)
 
-Reunion: 
+[Reunión Retrospectiva](https://drive.google.com/file/d/1uFWMj6k8nOQwi-NYvG8VXZlkxdGURuJ9/view?usp=sharing)
 
