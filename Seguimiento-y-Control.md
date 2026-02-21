@@ -52,12 +52,13 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 [Video de reunion](https://drive.google.com/file/d/1C1U7EA-0PIIuMwy-B8axFEJUq5kwNPjF/view?usp=sharing)
 
 # Sprint 1. Planeación
-[Daily Meeting 1](https://drive.google.com/drive/folders/1Y15_LOUn0-V9iHxzX2GdaPB3tdVBG1oU)
+## Primera semana del Sprint 1 (Semana 4)
+[Daily Meeting 1](https://drive.google.com/file/d/1pOguvU8zXeyjXx-hkgZb-8WItQptOv-8/view?usp=sharing)
 
 
 [Daily Meeting 2](https://drive.google.com/file/d/1L7XsIU48WY2Ydq14eXE_hCNaB7coX-WK/view?usp=sharing)
 
-# Segunda semana del Sprint 1 (Semana 5)
+## Segunda semana del Sprint 1 (Semana 5)
 [Daily Meeting 1](https://drive.google.com/file/d/1pFUvCmjlzEKTZmTJO0qemHsRlXqrcuN6/view?usp=sharing)
 
 [Daily Meeting 2](https://drive.google.com/file/d/19iPPSgA_oVLIOSGMa28o6CquRreTcDEc/view?usp=sharing)
