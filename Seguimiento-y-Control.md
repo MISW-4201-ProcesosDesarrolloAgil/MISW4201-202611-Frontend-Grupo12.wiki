@@ -58,6 +58,7 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 
 [Daily Meeting 2](https://drive.google.com/file/d/1L7XsIU48WY2Ydq14eXE_hCNaB7coX-WK/view?usp=sharing)
 
+# Sprint 1. Demostración
 ## Segunda semana del Sprint 1 (Semana 5)
 [Daily Meeting 1](https://drive.google.com/file/d/1pFUvCmjlzEKTZmTJO0qemHsRlXqrcuN6/view?usp=sharing)
 
@@ -68,4 +69,7 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 [Link del Miro](https://miro.com/app/board/uXjVG8kQUQA=/)
 
 [Reunión Retrospectiva](https://drive.google.com/file/d/1uFWMj6k8nOQwi-NYvG8VXZlkxdGURuJ9/view?usp=sharing)
+
+## Demo Sprint 1
+[Presentación](https://www.canva.com/design/DAHB4Lw26FA/Ye7NVaSU7QTi3qlD_lxP4w/edit?utm_content=DAHB4Lw26FA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
