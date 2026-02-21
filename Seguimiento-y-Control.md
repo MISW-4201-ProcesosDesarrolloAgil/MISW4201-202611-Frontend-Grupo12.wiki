@@ -62,3 +62,9 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 
 [Daily Meeting 2](https://drive.google.com/file/d/19iPPSgA_oVLIOSGMa28o6CquRreTcDEc/view?usp=sharing)
 
+## Retrospectiva Sprint 1
+
+Link del Miro: https://miro.com/app/board/uXjVG8kQUQA=/
+
+Reunion: 
+
