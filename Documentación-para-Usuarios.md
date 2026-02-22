@@ -476,43 +476,43 @@ def test_crear_zona_datos_invalidos(client, headers, propiedad_id):
 **Archivo:** `cypress/e2e/zona-crear.cy.ts`
 
 ```typescript
-describe('Crear Zona', () => {
-    
-    beforeEach(() => {
-        cy.login('admin', 'password');
-        cy.navigateToProperty(1);
-        cy.get('[data-test="btn-agregar-zona"]').click();
+describe('Zona - crear', () => {
+  const propiedadId = 1;
+
+  beforeEach(() => {
+    cy.intercept('GET', '**/zonas-posibles', ['COCINA', 'SALA', 'HABITACION']).as('zonasPosibles');
+    cy.intercept('POST', `**/propiedades/${propiedadId}/zonas`, {
+      statusCode: 201,
+      body: { id: 10, nombre_zona: 'COCINA', descripcion: 'Zona principal' }
+    }).as('crearZona');
+
+    cy.visit(`/propiedades/${propiedadId}/zona/crear`, {
+      onBeforeLoad(win) {
+        win.sessionStorage.setItem('token', 'token-prueba');
+      }
     });
 
-    it('CA-1: Debe permitir crear zona autenticado', () => {
-        cy.get('[data-test="select-nombre-zona"]').select('SALA');
-        cy.get('[data-test="input-descripcion"]').type('Sala principal');
-        cy.get('[data-test="btn-guardar"]').click();
-        
-        cy.get('[data-test="toast-success"]').should('contain', 'Zona creada exitosamente');
-    });
+    cy.wait('@zonasPosibles');
+  });
 
-    it('CA-4: Nueva zona debe aparecer en lista', () => {
-        cy.get('[data-test="select-nombre-zona"]').select('COCINA');
-        cy.get('[data-test="btn-guardar"]').click();
-        
-        cy.get('[data-test="lista-zonas"]')
-            .should('contain', 'COCINA');
-    });
+  it('muestra validación de requerido en zona', () => {
+    cy.contains('button', 'Crear').should('be.disabled');
+    cy.get('#nombre_zona').focus().blur();
+    cy.contains('Contenido requerido').should('be.visible');
+  });
 
-    it('CA-3: Debe rechazar zona duplicada', () => {
-        cy.get('[data-test="select-nombre-zona"]').select('SALA');
-        cy.get('[data-test="btn-guardar"]').click();
-        cy.wait(1000);
-        
-        // Intenta crear otra SALA
-        cy.get('[data-test="btn-agregar-zona"]').click();
-        cy.get('[data-test="select-nombre-zona"]').select('SALA');
-        cy.get('[data-test="btn-guardar"]').click();
-        
-        cy.get('[data-test="toast-error"]')
-            .should('contain', 'Hubo un error creando la zona');
+  it('envía nombre_zona y descripcion al crear', () => {
+    cy.get('#nombre_zona').select('COCINA');
+    cy.get('#descripcion').type('Zona principal');
+    cy.contains('button', 'Crear').click();
+
+    cy.wait('@crearZona').its('request.body').should((body) => {
+      expect(body).to.include({
+        nombre_zona: 'COCINA',
+        descripcion: 'Zona principal'
+      });
     });
+  });
 });
 ```
 
@@ -922,67 +922,64 @@ class TestCrearElementoInventario:
 **Archivo:** `cypress/e2e/elemento-crear.cy.ts`
 
 ```typescript
-describe('Crear Elemento de Inventario', () => {
+describe('Elemento Zona - crear', () => {
+  const propiedadId = 1;
 
-    beforeEach(() => {
-        cy.login('admin', 'password');
-        cy.navigateToZone(5); // zona_id = 5
-        cy.get('[data-test="btn-agregar-elemento"]').click();
+  beforeEach(() => {
+    cy.intercept('GET', `**/propiedades/${propiedadId}/zonas`, {
+      statusCode: 200,
+      body: [
+        { id: 5, nombre_zona: 'COCINA' },
+        { id: 6, nombre_zona: 'SALA' }
+      ]
+    }).as('zonasPropiedad');
+
+    cy.intercept('POST', '**/zonas/*/elementos', {
+      statusCode: 201,
+      body: { id: 50 }
+    }).as('crearElementoZona');
+
+    cy.visit(`/propiedades/${propiedadId}/elemento-zona/crear`, {
+      onBeforeLoad(win) {
+        win.sessionStorage.setItem('token', 'token-prueba');
+      }
     });
 
-    it('CA-1, CA-2, CA-5: Crear elemento con datos válidos', () => {
-        cy.get('[data-test="input-nombre-elemento"]').type('Sofá beige');
-        cy.get('[data-test="input-cantidad"]').type('1');
-        cy.get('[data-test="input-descripcion"]').type('Sofá 3 puestos en buen estado');
-        cy.get('[data-test="btn-guardar"]').click();
+    cy.wait('@zonasPropiedad');
+  });
 
-        cy.get('[data-test="toast-success"]')
-            .should('contain', 'Elemento registrado exitosamente');
-        
-        cy.get('[data-test="lista-elementos"]')
-            .should('contain', 'Sofá beige');
+  it('requiere fecha_registro para habilitar crear', () => {
+    cy.get('#id_zona').select('COCINA');
+    cy.get('#nombre_elemento').type('Horno Microondas');
+    cy.get('#cantidad').clear().type('1');
+    cy.contains('button', 'Crear').should('be.disabled');
+
+    cy.get('#fecha_registro').focus().blur();
+    cy.contains('Contenido requerido').should('be.visible');
+  });
+
+  it('envía payload esperado por backend', () => {
+    cy.get('#id_zona').select('COCINA');
+    cy.get('#nombre_elemento').type('Horno Microondas');
+    cy.get('#descripcion').type('Elemento de cocina');
+    cy.get('#cantidad').clear().type('1');
+    cy.get('#fecha_registro').type('2023-01-06T15:00');
+
+    cy.contains('button', 'Crear').click();
+
+    cy.wait('@crearElementoZona').then(({ request }) => {
+      const expectedIsoDate = new Date('2023-01-06T15:00').toISOString();
+
+      expect(request.url).to.match(/\/zonas\/5\/elementos$/);
+      expect(request.body).to.include({
+        nombre_elemento: 'Horno Microondas',
+        descripcion: 'Elemento de cocina',
+        cantidad: 1
+      });
+      expect(request.body.fecha_registro).to.eq(expectedIsoDate);
+      expect(request.body).to.not.have.property('id_zona');
     });
-
-    it('CA-2: nombre_elemento es obligatorio', () => {
-        cy.get('[data-test="input-nombre-elemento"]').should('have.attr', 'required');
-        cy.get('[data-test="btn-guardar"]').should('be.disabled');
-    });
-
-    it('CA-2: cantidad debe ser número mayor o igual a 0', () => {
-        cy.get('[data-test="input-nombre-elemento"]').type('Sofá');
-        cy.get('[data-test="input-cantidad"]').type('-1');
-        cy.get('[data-test="btn-guardar"]').should('be.disabled');
-    });
-
-    it('CA-3: descripción es opcional', () => {
-        cy.get('[data-test="input-nombre-elemento"]').type('Sofá');
-        cy.get('[data-test="input-cantidad"]').type('1');
-        cy.get('[data-test="btn-guardar"]').click();
-
-        cy.get('[data-test="toast-success"]').should('be.visible');
-    });
-
-    it('CA-4: elemento queda asociado a zona correcta', () => {
-        cy.get('[data-test="input-nombre-elemento"]').type('Mesa de comedor');
-        cy.get('[data-test="input-cantidad"]').type('2');
-        cy.get('[data-test="btn-guardar"]').click();
-
-        cy.get('[data-test="elemento-zona"]')
-            .should('contain', 'COMEDOR'); // Zona actual
-    });
-
-    it('CA-6: Rechaza si usuario no tiene permiso (otra propiedad)', () => {
-        // Intenta acceder a zona de otra propiedad
-        cy.visit('/zonas/999/elementos/crear');
-        cy.get('[data-test="toast-error"]')
-            .should('contain', 'No tienes permiso');
-    });
-
-    it('Mostrar error si zona no existe', () => {
-        cy.visit('/zonas/9999/elementos/crear');
-        cy.get('[data-test="toast-error"]')
-            .should('contain', 'Zona no encontrada');
-    });
+  });
 });
 ```
 ---
