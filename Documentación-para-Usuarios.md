@@ -251,7 +251,7 @@ para poder organizar correctamente los elementos del inventario dentro de cada p
 |---|---|---:|---|
 | CA-1 | Dado que el usuario está autenticado y accede a una propiedad, cuando selecciona la opción "Registrar zona", entonces puede crear una zona asociada a esa propiedad. |  CUMPLIDO | Endpoint POST `/propiedades/{id_propiedad}/zonas` implementado con `@jwt_required()` |
 | CA-2 | El campo nombre de la zona es obligatorio y debe ser seleccionado de una lista predefinida. |  CUMPLIDO | `nombre_zona` es tipo Enum(ZonaPosible), no nullable en modelo Zona |
-| CA-3 | No se permite registrar dos zonas con el mismo nombre dentro de una misma propiedad. |  CUMPLIDO | Validación en backend: IntegrityError capturado en POST de `zonasPropiedad.py` |
+| CA-3 | No se permite registrar dos zonas con el mismo nombre dentro de una misma propiedad. |  FALTA| Agregar Validación en backend: IntegrityError capturado en POST de `zonasPropiedad.py` |
 | CA-4 | Al guardar la zona, esta queda disponible para ser seleccionada al registrar elementos del inventario. |  CUMPLIDO | Relación `propiedad.zonas` y `zona.elementos` configurada en modelos |
 | CA-5 | El sistema muestra un mensaje de confirmación al crear la zona exitosamente. |  CUMPLIDO | Respuesta 201 con zona creada retornada por endpoint POST |
 | CA-6 | La zona existe de forma persistente en la base de datos. |  CUMPLIDO | Modelo `Zona` con `id_propiedad` FK, persistencia garantizada con SQLAlchemy |
