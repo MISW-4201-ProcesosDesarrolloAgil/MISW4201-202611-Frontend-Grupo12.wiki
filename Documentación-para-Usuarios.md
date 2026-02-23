@@ -135,68 +135,63 @@ Para acceder fácilmente a los distintos módulos
 
 | Criterio | Estado | Evidencia |
 |---|---:|---|
-| El sistema muestra un menú principal visible permanentemente después de iniciar sesión. | CUMPLIDO | `SidebarComponent` en `AppComponent` (persistente) |
-| El menú principal contiene todas las secciones habilitadas para el rol administrador. | CUMPLIDO | Items: Dashboard, Propiedades, Reservas, Movimientos (lista en `sidebar.component.ts`) |
-| Las secciones del menú se presentan de forma clara, legible y ordenada. | CUMPLIDO | CSS del menú con contraste y espaciado (`sidebar.component.css`) |
-| El menú principal incluye al menos: Dashboard, Propiedades, Reservas, Movimientos. | CUMPLIDO | Entradas verificadas en `src/app/layout/sidebar/sidebar.component.ts` |
-| Cada sección del menú cuenta con un nombre descriptivo y un ícono representativo (opcional en el mockup). | CUMPLIDO | Iconos temporales (emoji) en `sidebar.component.ts` — recomendar SVG/FontAwesome para producción |
-| Cada sección del menú es clickeable y permite acceder al módulo correspondiente. | CUMPLIDO | `routerLink` en plantilla del sidebar (`sidebar.component.html`) |
-| El acceso a un módulo se realiza de forma inmediata y sin recargar la página. | CUMPLIDO | Navegación SPA vía Angular Router; prueba E2E valida `performance.getEntriesByType('navigation')` |
-| El módulo seleccionado se muestra resaltado visualmente en el menú principal. | CUMPLIDO | `routerLinkActive="active"` + CSS `.active` en `sidebar.component.css` |
-| El menú principal mantiene el mismo diseño en todos los módulos. | CUMPLIDO | Sidebar es fijo en layout root (`app.component.html` + `app.component.css`) |
-| La posición del menú principal no cambia durante la navegación. | CUMPLIDO | `position: fixed` / layout CSS mantiene la posición |
-| El menú es intuitivo y no requiere explicación adicional para su uso. | CUMPLIDO | Diseño simple: icono + etiqueta; orden lógico de secciones |
-| El menú funciona correctamente en navegadores modernos. | CUMPLIDO | Tests manuales y E2E en Chrome/Firefox recomendados |
-| No se generan errores en consola relacionados con la navegación del menú. | CUMPLIDO | E2E stubs `console.error` y verifica que no se llame durante la navegación |
+| El sistema muestra un menú principal visible permanentemente después de iniciar sesión. | CUMPLIDO | SidebarComponent en AppComponent (persistente) |
+| El menú principal contiene todas las secciones habilitadas para el rol administrador. | CUMPLIDO | Items: Dashboard, Propiedades, Reservas, Movimientos (sidebar.component.ts) |
+| Las secciones del menú se presentan de forma clara, legible y ordenada. | CUMPLIDO | CSS del menú con contraste y espaciado (sidebar.component.css) |
+| El menú principal incluye al menos: Dashboard, Propiedades, Reservas, Movimientos. | CUMPLIDO | Entradas verificadas en sidebar.component.ts |
+| Cada sección del menú cuenta con un nombre descriptivo y un ícono representativo  | CUMPLIDO | Iconos temporales en sidebar.component.ts  |
+| Cada sección del menú es clickeable y permite acceder al módulo correspondiente. | CUMPLIDO | routerLink en plantilla del sidebar (sidebar.component.html) |
+| El acceso a un módulo se realiza de forma inmediata y sin recargar la página. | CUMPLIDO | Navegación SPA vía Angular Router; prueba E2E valida performance.getEntriesByType('navigation') |
+| El módulo seleccionado se muestra resaltado visualmente en el menú principal. | CUMPLIDO | routerLinkActive="active" + CSS .active en sidebar.component.css |
+| El menú principal mantiene el mismo diseño en todos los módulos. | CUMPLIDO | Sidebar es fijo en layout root (app.component.html + app.component.css) |
+| La posición del menú principal no cambia durante la navegación. | CUMPLIDO | position: fixed, es decir el layout CSS mantiene la posición |
+| El menú es intuitivo y no requiere explicación adicional para su uso. | CUMPLIDO | Diseño simple de icono con etiqueta, orden lógico de secciones |
+| El menú funciona correctamente en navegadores modernos. | CUMPLIDO | Tests manuales y E2E en Chrome recomendados |
+| No se generan errores en consola relacionados con la navegación del menú. | CUMPLIDO | E2E stubs console.error y verifica que no se llame durante la navegación |
 
 ---
 ### 3.1 Arquitectura
 
-**Decisión:** Utilizar arquitectura SPA con Angular Router y mantener el `SidebarComponent` declarado en el `AppComponent` como componente persistente.
+**Decisión:** Utilizar arquitectura SPA con Angular Router y mantener el SidebarComponent declarado en el AppComponent como componente persistente.
 
 **Justificación:**
 
-* Angular Router es el estándar para aplicaciones SPA en Angular.
-* Permite navegación fluida sin recarga de página.
-* El sidebar permanece visible en todos los módulos.
-* Garantiza persistencia y estabilidad visual del menú.
+* Angular Router es el estándar para aplicaciones SPA en Angular y permite navegación fluida sin recarga de página.
+* El sidebar permanece visible en todos los módulos y hay persistencia en la app.
 
 ---
 
 ### 3.2 Implementación de Enlaces
 
-**Decisión:** Usar `routerLink` y `routerLinkActive` en lugar de enlaces tradicionales `href`.
+**Decisión:** Usar routerLink y routerLinkActive en lugar de enlaces tradicionales `href`.
 
 **Justificación:**
 
-* Los `href` generan full-page reload.
-* `routerLink` permite navegación interna sin recarga.
-* `routerLinkActive` resalta automáticamente el módulo activo.
+* Los `href` generan recargo de pagina
+* routerLink permite navegación interna sin recarga y routerLinkActive resalta automáticamente el módulo activo.
 * Mantiene coherencia con el comportamiento esperado de una SPA.
 
 ---
 
 ### 3.3 Posicionamiento del Menú
 
-**Decisión:** Definir el sidebar con `position: fixed` dentro del layout principal.
+**Decisión:** Definir el sidebar con position: fixed dentro del layout principal.
 
 **Justificación:**
 
 * Mantiene la posición del menú durante la navegación.
-* Evita cambios visuales inesperados.
-* Mejora la usabilidad al conservar referencia espacial constante.
+* Mejora la usabilidad al conservar referencia espaciall.
 
 ---
 
 ### 3.4 Gestión de Roles
 
-**Decisión:** Mostrar las secciones habilitadas según el rol administrador mediante configuración del menú y protección con `authGuard`.
+**Decisión:** Mostrar las secciones habilitadas según el rol administrador mediante configuración del menú y protección con authGuard.
 
 **Justificación:**
 
 * Garantiza que solo usuarios autorizados visualicen los módulos correspondientes.
 * Refuerza principios de seguridad y control de acceso.
-* Alinea la interfaz con el rol autenticado.
 
 ---
 
@@ -206,18 +201,16 @@ Para acceder fácilmente a los distintos módulos
 
 **Justificación:**
 
-* Cypress es estándar para E2E en Angular moderno.
-* Verifica el comportamiento real del usuario.
-* Permite validar que la navegación sea SPA (sin reload).
-* Detecta errores en consola durante la interacción.
+* Cypress es estándar para E2E en Angular moderno y verifica el comportamiento del usuario en realidad.
+* Permite validar que la navegación sea SPA sin recarga y detecta errores en la interaccion.
 
 **Casos de prueba:**
 
 1. Menú visible después del login.
 2. Secciones requeridas visibles (Dashboard, Propiedades, Reservas, Movimientos).
-3. Click en sección → navegación correcta al módulo.
+3. Click en sección y navegación correcta al módulo.
 4. Navegación sin recarga de página.
-5. Elemento activo resaltado con clase `active`.
+5. Elemento activo resaltado con clase active.
 6. No se generan errores en consola durante la navegación.
 
 ---
