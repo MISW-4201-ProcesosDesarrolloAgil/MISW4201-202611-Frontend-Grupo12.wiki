@@ -21,6 +21,9 @@ Isabella Caputi | i.caputi@uniandes.edu.co | IsabellaCaputi| Desarrollador
 ###  [Estimación y planeación](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQDgKkO4lQqiToL7UhjOO0CHAbSkVQ4347e8-aEhy4cpI7E?e=POHpVv)
 ### [Riesgos](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQCjTwYqUHBLQ6UFSexHfodkAUV2YdveEJY41VJkbh91wbY?e=sZxOKv)
 
+## Semana 6
+### [Recalculo de la velocidad](https://uniandes-my.sharepoint.com/:x:/g/personal/s_vasquezt_uniandes_edu_co/IQDvFpe-4lukSpRHyctvPO6FAaB2DpKy-99kXwoLx3sujng?e=py8uJM)
+
 # Enlaces a Tableros:
 
 [Jira](https://uniandes-team-oyx2kp4g.atlassian.net/?continue=https%3A%2F%2Funiandes-team-oyx2kp4g.atlassian.net%2Fwelcome%2Fsoftware%3FprojectId%3D10001&atlOrigin=eyJpIjoiYWY3N2M0ZGU1ZTFmNDZiODkyNDRjMDZiZGMwZjA3ZmYiLCJwIjoiamlyYS1zb2Z0d2FyZSJ9)
