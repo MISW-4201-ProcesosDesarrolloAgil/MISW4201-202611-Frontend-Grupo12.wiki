@@ -75,3 +75,8 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 
 [Grabación Demo](https://uniandes-my.sharepoint.com/:v:/g/personal/f_gomezs_uniandes_edu_co/IQA_ZEjyQtByQrS2C1iF1yzwAYWCHEWvoz2yraSo03-ZstU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=ZbrV5J)
 
+
+# Sprint 2. Planeación
+## Primera semana del Sprint 2 (Semana 6)
+[Daily Meeting 1](https://drive.google.com/file/d/1IVVJAnFk47q6BedIfRkYhqb90R0vkw2q/view?usp=sharing)
+
