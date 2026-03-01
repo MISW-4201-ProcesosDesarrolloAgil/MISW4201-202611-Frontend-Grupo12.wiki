@@ -81,3 +81,7 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 [Daily Meeting 1](https://drive.google.com/file/d/1IVVJAnFk47q6BedIfRkYhqb90R0vkw2q/view?usp=sharing)
 
 [Daily Meeting 2](https://drive.google.com/file/d/17sT6tpzWnGaHiiY2VM3NNIuoC0QNBte_/view?usp=sharing)
+
+# Bad Smells
+
+[Bad Smells](https://www.canva.com/design/DAHCcLSkSQw/fJW8hKqu7_5cjgHct2YM-Q/edit?utm_content=DAHCcLSkSQw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
