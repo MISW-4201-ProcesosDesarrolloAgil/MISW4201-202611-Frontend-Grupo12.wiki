@@ -85,3 +85,8 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 # Bad Smells
 
 [Bad Smells](https://www.canva.com/design/DAHCcLSkSQw/fJW8hKqu7_5cjgHct2YM-Q/edit?utm_content=DAHCcLSkSQw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
+
+# Sprint 2. Segunda semana 
+## Semana 7
+[Daily Meeting 1](https://drive.google.com/file/d/1uvUeQFDMQpmPeY9Imm7C3Zeu7HaFd6T8/view?usp=sharing)
