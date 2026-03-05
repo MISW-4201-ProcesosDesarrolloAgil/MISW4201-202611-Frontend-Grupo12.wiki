@@ -984,3 +984,22 @@ describe('Elemento Zona - crear', () => {
 
 ---
 
+# Documentación Sprint 2
+## HU 24: Ver Ingresos por Propiedad
+
+## 4. Evidencias de Prueba
+
+### 4.1 Test pytest Exitoso
+<img width="1610" height="562" alt="image" src="https://github.com/user-attachments/assets/b8420b7c-0d97-45fd-8aaa-b59253dcdd6f" />
+<img width="1464" height="102" alt="image" src="https://github.com/user-attachments/assets/c04e4981-0cd9-4bb6-a06e-37f512e563d9" />
+
+## HU 25: Ver Egresos por Propiedad
+
+## 4. Evidencias de Prueba
+
+### 4.1 Test pytest Exitoso
+<img width="1624" height="458" alt="image" src="https://github.com/user-attachments/assets/b52cee71-8fa6-4f09-8b85-fa073d8e3976" />
+<img width="1601" height="143" alt="image" src="https://github.com/user-attachments/assets/71928326-9bc0-4318-b6af-89ee25479f87" />
+
+
+
