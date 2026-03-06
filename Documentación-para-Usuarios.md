@@ -985,21 +985,134 @@ describe('Elemento Zona - crear', () => {
 ---
 
 # Documentación Sprint 2
-## HU 24: Ver Ingresos por Propiedad
+# HU-24 y HU-25: Vistas de Ingresos y Egresos por Propiedad
 
-## 4. Evidencias de Prueba
+Se implementaron dos nuevas vistas de reporte financiero que permiten al usuario consultar ingresos y egresos de sus propiedades. Las vistas incluyen filtrado por mes y año, visualización de totales y cantidad de movimientos, e integración con el menú de navegación lateral.
 
-### 4.1 Test pytest Exitoso
+## Arquitectura Técnica
+
+### 1. Servicio: IngresoEgresoService
+**Ubicación**: `src/app/movimiento/ingreso-egreso.service.ts`
+
+**Responsabilidades**:
+- Consumir endpoints `/propiedades/{id}/ingresos` y `/propiedades/{id}/egresos`
+- Aceptar parámetros opcionales de mes y año
+- Retornar Observable<IngresoEgresoResponse>
+
+**Métodos**:
+```typescript
+obtenerIngresos(idPropiedad: number, mes?: number, anio?: number): Observable<IngresoEgresoResponse>
+obtenerEgresos(idPropiedad: number, mes?: number, anio?: number): Observable<IngresoEgresoResponse>
+```
+
+**Interfaz IngresoEgresoResponse**:
+```typescript
+interface IngresoEgresoResponse {
+  ingresos?: any[];
+  egresos?: any[];
+  total: number;
+  cantidad: number;
+}
+```
+
+### 2. Componentes
+
+#### IngresoListaComponent
+**Ubicación**: `src/app/movimiento/ingreso-lista/`
+
+**Funcionalidades**:
+- Carga ingresos de la propiedad seleccionada
+- Filtros de mes y año con onChange automático
+- Inicializa con mes y año actuales
+- Muestra tarjeta de resumen (color verde para ingresos)
+- Tabla con columnas: Fecha, Concepto, Valor
+- Mensaje de "sin resultados" cuando no hay datos
+- Botón "Volver" que regresa a propiedades
+- TrackBy para optimización de *ngFor
+
+**Ciclo de vida**:
+1. ngOnInit: obtiene ID de propiedad de ruta, guarda en sessionStorage (activePropiedadId), carga ingresos
+2. cambiarMes/cambiarAnio: vuelve a cargar con nuevos filtros
+3. Manejo de errores con toast notifications
+
+#### EgresoListaComponent
+**Ubicación**: `src/app/movimiento/egreso-lista/`
+
+**Funcionalidades**:
+- Idénticas a IngresoListaComponent pero para egresos
+- Tarjeta de resumen en color rojo
+- Misma estructura de tabla y filtros
+
+### 3. Enrutamiento
+
+**Rutas agregadas en app.routes.ts**:
+```typescript
+{ 
+  path: 'propiedades/:id/ingresos', 
+  loadComponent: () => import('./movimiento/ingreso-lista/ingreso-lista.component').then(m => m.IngresoListaComponent),
+  canActivate: [authGuard],
+  pathMatch: 'full'
+},
+{ 
+  path: 'propiedades/:id/egresos', 
+  loadComponent: () => import('./movimiento/egreso-lista/egreso-lista.component').then(m => m.EgresoListaComponent),
+  canActivate: [authGuard],
+  pathMatch: 'full'
+},
+```
+
+**Características**:
+- Lazy loading de componentes
+- Protección con authGuard
+- Rutas dinámicas con parámetro `:id` para ID de propiedad
+
+### 4. Integración en Sidebar
+
+**Cambios en sidebar.component.ts**:
+```typescript
+get ingresosLink(): string[] | null {
+  return this.activePropiedadId ? ['/propiedades', String(this.activePropiedadId), 'ingresos'] : null;
+}
+
+get egresosLink(): string[] | null {
+  return this.activePropiedadId ? ['/propiedades', String(this.activePropiedadId), 'egresos'] : null;
+}
+```
+
+## URLs de Endpoints
+
+### Ingresos
+```
+GET /propiedades/{id_propiedad}/ingresos?mes=X&anio=Y
+```
+- Parámetros opcionales: mes (1-12), anio
+- Respuesta: { ingresos: [...], total: number, cantidad: number }
+
+### Egresos
+```
+GET /propiedades/{id_propiedad}/egresos?mes=X&anio=Y
+```
+- Parámetros opcionales: mes (1-12), anio
+- Respuesta: { egresos: [...], total: number, cantidad: number }
+
+## Evidencia de Prueba
+
+### Test pytest Exitoso Backend HU 24
+
+
 <img width="1610" height="562" alt="image" src="https://github.com/user-attachments/assets/b8420b7c-0d97-45fd-8aaa-b59253dcdd6f" />
 <img width="1464" height="102" alt="image" src="https://github.com/user-attachments/assets/c04e4981-0cd9-4bb6-a06e-37f512e563d9" />
 
-## HU 25: Ver Egresos por Propiedad
+### Test Frontend E2E 
+<img width="1308" height="449" alt="image" src="https://github.com/user-attachments/assets/2e1dcd22-a98e-4dc8-97a2-13e0db807d44" />
 
-## 4. Evidencias de Prueba
 
-### 4.1 Test pytest Exitoso
+### Test pytest Exitoso Backend HU 25
+
+
 <img width="1624" height="458" alt="image" src="https://github.com/user-attachments/assets/b52cee71-8fa6-4f09-8b85-fa073d8e3976" />
 <img width="1601" height="143" alt="image" src="https://github.com/user-attachments/assets/71928326-9bc0-4318-b6af-89ee25479f87" />
 
-
+### Test Frontend E2E 
+<img width="1308" height="449" alt="image" src="https://github.com/user-attachments/assets/a262a0ac-7e9c-4b7c-80b8-8120413a7ee0" />
 
