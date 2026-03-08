@@ -92,3 +92,7 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 [Daily Meeting 1](https://drive.google.com/file/d/1uvUeQFDMQpmPeY9Imm7C3Zeu7HaFd6T8/view?usp=sharing)
 
 [Daily Meeting 2](https://drive.google.com/file/d/1MG0SSN-ODDSmY8pPkrLMpJIxRGFEsDK6/view?usp=sharing)
+
+## Retrospectiva Sprint 2
+
+[Link Retrospectiva](https://miro.com/app/board/uXjVG1LLnUQ=/)
