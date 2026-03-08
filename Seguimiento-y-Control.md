@@ -96,3 +96,4 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 ## Retrospectiva Sprint 2
 
 [Link Retrospectiva](https://miro.com/app/board/uXjVG1LLnUQ=/)
+[Grabacion](https://drive.google.com/file/d/1-1T9GTR9kyQsLHJxvJVekIxV9hc22biv/view?usp=sharing)
