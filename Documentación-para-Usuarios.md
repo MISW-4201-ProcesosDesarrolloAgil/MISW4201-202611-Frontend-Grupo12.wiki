@@ -1118,7 +1118,7 @@ GET /propiedades/{id_propiedad}/egresos?mes=X&anio=Y
 
 ---
 
-## HU39: Listar Propiedades
+# HU-39 : Listar Propiedades
 
 Se implementó la vista de listado de propiedades para que el usuario autenticado pueda consultar, administrar y navegar a las funcionalidades asociadas a cada inmueble.
 
@@ -1251,6 +1251,7 @@ Se implementó prueba E2E para validar la HU de listado:
 	- Visualización de nombres de propiedades retornadas por API.
 	- Normalización visual de estado (`Activa` / `Inactiva`).
 	- Presencia del botón `Ver detalle` por cada fila.
+<img width="685" height="404" alt="image" src="https://github.com/user-attachments/assets/b1709509-2109-4d1b-899d-e8159f1a7a48" />
 
 ---
 
