@@ -66,7 +66,7 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 
 ## Retrospectiva Sprint 1
 
-[Link del Miro](https://miro.com/app/board/uXjVG8kQUQA=/)
+<img width="2558" height="652" alt="image" src="https://github.com/user-attachments/assets/85f98489-a04b-419c-acbb-d42840b1577a" />
 
 [Reunión Retrospectiva](https://drive.google.com/file/d/1uFWMj6k8nOQwi-NYvG8VXZlkxdGURuJ9/view?usp=sharing)
 
