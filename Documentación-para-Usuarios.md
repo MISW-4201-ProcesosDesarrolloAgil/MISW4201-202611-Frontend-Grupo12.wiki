@@ -1116,6 +1116,141 @@ GET /propiedades/{id_propiedad}/egresos?mes=X&anio=Y
 ### Test Frontend E2E 
 <img width="1308" height="449" alt="image" src="https://github.com/user-attachments/assets/a262a0ac-7e9c-4b7c-80b8-8120413a7ee0" />
 
+---
+
+## HU39: Listar Propiedades
+
+Se implementó la vista de listado de propiedades para que el usuario autenticado pueda consultar, administrar y navegar a las funcionalidades asociadas a cada inmueble.
+
+La vista incluye:
+
+- Consulta de propiedades desde backend.
+- Visualización de nombre y estado (Activa/Inactiva).
+- Acciones por propiedad: ver detalle, editar, eliminar.
+- Accesos directos de administración del inmueble: ingresos, egresos, crear zona y crear elemento de zona.
+- Botón de creación de nueva propiedad.
+
+---
+
+## Arquitectura Técnica
+
+### 1) Servicio: `PropiedadService`
+
+**Ubicación:** `src/app/propiedad/propiedad.service.ts`
+
+#### Responsabilidades
+
+- Consumir los endpoints REST de propiedades.
+- Exponer métodos para consulta y gestión CRUD.
+- Retornar `Observable` en todas las operaciones.
+
+#### Métodos
+
+- `darPropiedades(): Observable<Propiedad[]>`
+- `darPropiedad(idPropiedad: number): Observable<Propiedad>`
+- `crearPropiedad(propiedad: Propiedad): Observable<Propiedad>`
+- `editarPropiedad(propiedad: Propiedad, idPropiedad: number): Observable<Propiedad>`
+- `borrarPropiedad(idPropiedad: number): Observable<Propiedad>`
+
+---
+
+### 2) Componente: `PropiedadListaComponent`
+
+**Ubicación:** `src/app/propiedad/propiedad-lista/`
+
+#### Funcionalidades
+
+- Carga el listado de propiedades al iniciar (`ngOnInit`).
+- Filtra propiedades por dueño usando `idUsuario` de sesión cuando está disponible.
+- Muestra estado normalizado de la propiedad (`Activa`/`Inactiva`) y aplica estilo visual por estado.
+- Permite gestionar cada registro:
+	- Ver detalle.
+	- Editar propiedad.
+	- Eliminar propiedad.
+- Permite navegar a funciones relacionadas por propiedad:
+	- Ver ingresos.
+	- Ver egresos.
+	- Crear zona.
+	- Crear elemento de zona.
+- Guarda `activePropiedadId` en `sessionStorage` para mantener contexto en navegación lateral.
+- Maneja errores de autorización y negocio con notificaciones tipo toast.
+
+#### Estructura de la vista
+
+- Encabezado reutilizable (`<app-encabezado>`).
+- Tabla con columnas:
+	- `Nombre`
+	- `Estado`
+	- `Gestión de propiedad`
+	- `Administración del inmueble`
+- Acciones por fila mediante botones con íconos.
+
+---
+
+### 3) Enrutamiento
+
+**Ubicación:** `src/app/app.routes.ts`
+
+Ruta de listado:
+
+```ts
+{
+	path: 'propiedades',
+	loadComponent: () => import('./propiedad/propiedad-lista/propiedad-lista.component').then(m => m.PropiedadListaComponent),
+	canActivate: [authGuard],
+	pathMatch: 'full'
+}
+```
+
+#### Características
+
+- Lazy loading del componente.
+- Protección con `authGuard`.
+- Punto de entrada para gestión y navegación contextual de propiedades.
+
+---
+
+### 4) Integración con navegación y módulos relacionados
+
+Desde el listado, cada propiedad habilita navegación contextual a:
+
+- `/propiedad/detalle/:id`
+- `/propiedad/editar/:id`
+- `/propiedades/:id/ingresos`
+- `/propiedades/:id/egresos`
+- `/propiedades/:id/zona/crear`
+- `/propiedades/:id/elemento-zona/crear`
+
+Además, al seleccionar acciones de ingresos/egresos/zona, se persiste `activePropiedadId` en sesión para sincronizar el menú lateral dinámico.
+
+---
+
+## Endpoints involucrados
+
+### Listar propiedades
+
+- **GET** `/propiedades`
+- **Respuesta esperada:** arreglo de propiedades (`Propiedad[]`).
+
+### Otros endpoints usados por acciones del listado
+
+- **GET** `/propiedades/{id_propiedad}`
+- **POST** `/propiedades`
+- **PUT** `/propiedades/{id_propiedad}`
+- **DELETE** `/propiedades/{id_propiedad}`
+
+---
+
+## Evidencia de Prueba
+
+Se implementó prueba E2E para validar la HU de listado:
+
+- **Archivo:** `cypress/e2e/propiedad-listar.cy.ts`
+- **Escenarios validados:**
+	- Render de columnas clave y cantidad de filas en la grilla.
+	- Visualización de nombres de propiedades retornadas por API.
+	- Normalización visual de estado (`Activa` / `Inactiva`).
+	- Presencia del botón `Ver detalle` por cada fila.
 
 ---
 
