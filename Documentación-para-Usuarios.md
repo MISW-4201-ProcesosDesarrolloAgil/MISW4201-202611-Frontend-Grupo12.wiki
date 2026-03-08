@@ -1116,3 +1116,456 @@ GET /propiedades/{id_propiedad}/egresos?mes=X&anio=Y
 ### Test Frontend E2E 
 <img width="1308" height="449" alt="image" src="https://github.com/user-attachments/assets/a262a0ac-7e9c-4b7c-80b8-8120413a7ee0" />
 
+
+---
+
+# HU-73 : Ver detalle propiedad 
+
+## 1. Descripción General
+
+El feature **Detalle de Propiedad** permite al usuario visualizar, en una sola vista, toda la información asociada a una propiedad registrada en el sistema:
+
+- Datos generales de la propiedad (nombre, dirección, propietario, contacto, datos bancarios).
+- Listado de reservas con su estado calculado dinámicamente (Confirmada / En curso / Completada).
+- Zonas e inventario: cada zona de la propiedad junto con sus elementos (nombre, descripción, cantidad).
+
+La ruta de acceso es `/propiedad/detalle/:id`.
+
+---
+
+## 2. Estructura de Archivos
+
+```
+src/app/
+├── propiedad/
+│   ├── propiedad.ts                          # Modelo de dominio Propiedad
+│   ├── propiedad.service.ts                  # Servicio HTTP para propiedades
+│   └── propiedad-detalle/
+│       ├── propiedad-detalle.component.ts    # Componente principal (lógica)
+│       ├── propiedad-detalle.component.html  # Template / Vista
+│       └── propiedad-detalle.component.css   # Estilos encapsulados
+├── reserva/
+│   ├── reserva.ts                            # Modelo de dominio Reserva
+│   └── reserva.service.ts                   # Servicio HTTP para reservas
+├── zona/
+│   ├── zona.ts                               # Modelo de dominio Zona
+│   └── zona.service.ts                      # Servicio HTTP para zonas
+└── elemento-zona/
+    ├── elemento-zona.ts                      # Modelo de dominio ElementoZona
+    └── elemento-zona.service.ts             # Servicio HTTP para elementos de zona
+
+cypress/e2e/
+└── propiedad-detalle.cy.ts                  # Suite de pruebas E2E (Cypress)
+```
+
+---
+
+## 3. Modelos de Datos
+
+### 3.1 `Propiedad` — `src/app/propiedad/propiedad.ts`
+
+| Campo               | Tipo     | Descripción                         |
+|---------------------|----------|-------------------------------------|
+| `id`                | `number` | Identificador único                 |
+| `nombre_propiedad`  | `string` | Nombre de la propiedad              |
+| `ciudad`            | `string` | Ciudad de ubicación                 |
+| `municipio`         | `string` | Municipio de ubicación              |
+| `direccion`         | `string` | Dirección física                    |
+| `nombre_propietario`| `string` | Nombre del propietario              |
+| `numero_contacto`   | `string` | Teléfono de contacto                |
+| `banco`             | `string` | Banco asociado (opcional en vista)  |
+| `numero_cuenta`     | `string` | Número de cuenta (opcional en vista)|
+
+### 3.2 `Reserva` — `src/app/reserva/reserva.ts`
+
+Campos usados en el detalle:
+
+| Campo               | Tipo     | Descripción                    |
+|---------------------|----------|--------------------------------|
+| `nombre`            | `string` | Nombre del huésped             |
+| `fecha_ingreso`     | `string` | ISO 8601 — fecha de entrada    |
+| `fecha_salida`      | `string` | ISO 8601 — fecha de salida     |
+| `plataforma_reserva`| `string` | Plataforma (Airbnb, Booking…)  |
+| `id_propiedad`      | `number` | Referencia a la propiedad      |
+
+### 3.3 Interfaces locales del componente
+
+Definidas dentro de `propiedad-detalle.component.ts`:
+
+```typescript
+export interface ElementoDetalle {
+  id: number;
+  nombre_elemento: string;
+  descripcion?: string;
+  cantidad: number;
+  fecha_registro?: string;
+}
+
+export interface ZonaDetalle {
+  id: number;
+  nombre_zona: string;
+  descripcion?: string;
+  elementos: ElementoDetalle[];
+}
+```
+
+`ZonaDetalle` extiende el modelo `Zona` añadiendo el arreglo `elementos` ya cargado.
+
+---
+
+## 4. Componente Principal
+
+**Clase:** `PropiedadDetalleComponent`  
+**Archivo:** `src/app/propiedad/propiedad-detalle/propiedad-detalle.component.ts`  
+**Tipo:** Standalone Component  
+**Selector:** `app-propiedad-detalle`
+
+### 4.1 Dependencias inyectadas
+
+| Servicio / Token   | Propósito                                          |
+|--------------------|----------------------------------------------------|
+| `ActivatedRoute`   | Leer el parámetro `id` de la URL                   |
+| `Router`           | Navegar de vuelta a `/propiedades`                 |
+| `PropiedadService` | Obtener datos de la propiedad                      |
+| `ReservaService`   | Obtener reservas asociadas a la propiedad          |
+| `ZonaService`      | Obtener zonas de la propiedad                      |
+| `ElementoZonaService` | Obtener elementos de cada zona (forkJoin)       |
+
+### 4.2 Estado del componente
+
+| Propiedad      | Tipo            | Valor inicial | Descripción                                  |
+|----------------|-----------------|---------------|----------------------------------------------|
+| `propiedad`    | `Propiedad`     | `!` (late)    | Datos de la propiedad actualmente visible    |
+| `reservas`     | `Reserva[]`     | `[]`          | Lista de reservas de la propiedad            |
+| `zonas`        | `ZonaDetalle[]` | `[]`          | Zonas con sus elementos ya resueltos         |
+| `propiedadId`  | `number`        | `!` (late)    | ID leído de la ruta                          |
+| `cargando`     | `boolean`       | `true`        | Controla el spinner de carga                 |
+| `error`        | `string`        | `''`          | Mensaje de error cuando falla la API         |
+
+### 4.3 Ciclo de vida
+
+```
+ngOnInit()
+  ├── propiedadId = route.snapshot.paramMap.get('id')
+  ├── cargarPropiedad()   → PropiedadService.darPropiedad(id)
+  ├── cargarReservas()    → ReservaService.obtenerReservas(id)
+  └── cargarZonas()       → ZonaService.obtenerZonasPropiedad(id)
+                               └── forkJoin( ElementoZonaService.obtenerElementosZona(zonaId) × N )
+```
+
+Las tres cargas se lanzan en paralelo (no tienen dependencias entre sí). La carga de elementos dentro de `cargarZonas` sí depende de tener la lista de zonas, por lo que se encadena con `switchMap` + `forkJoin`.
+
+### 4.4 Métodos del componente
+
+| Método                          | Descripción                                                                                      |
+|---------------------------------|--------------------------------------------------------------------------------------------------|
+| `cargarPropiedad()`             | Llama a `PropiedadService.darPropiedad`. Asigna `propiedad` o establece `error`.                 |
+| `cargarReservas()`              | Llama a `ReservaService.obtenerReservas`. Asigna `reservas` o deja arreglo vacío.                |
+| `cargarZonas()`                 | Llama a `ZonaService.obtenerZonasPropiedad`, luego resuelve elementos con `forkJoin`.            |
+| `formatearNombreZona(nombre)`   | Reemplaza `_` por espacios en el nombre de la zona. Ej: `SALA_ESTAR` → `SALA ESTAR`.            |
+| `etiquetaElementos(zona)`       | Retorna `"N elemento(s)"` según la cantidad de elementos en la zona.                             |
+| `estadoReserva(reserva)`        | Calcula el estado: `"Completada"` / `"En curso"` / `"Confirmada"` según fechas vs `Date.now()`. |
+| `claseBadgeReserva(reserva)`    | Retorna la clase CSS del badge: `badge-completada` / `badge-en-curso` / `badge-confirmada`.      |
+| `volverAPropiedades()`          | Navega a `/propiedades` usando `Router.navigate`.                                                |
+
+### 4.5 Lógica de estado de reserva
+
+```
+fecha_salida < hoy          → "Completada"   (clase: badge-completada)
+fecha_ingreso ≤ hoy ≤ salida → "En curso"    (clase: badge-en-curso)
+fecha_ingreso > hoy         → "Confirmada"   (clase: badge-confirmada)
+```
+
+---
+
+## 5. Servicios Involucrados
+
+### 5.1 `PropiedadService`
+
+**Archivo:** `src/app/propiedad/propiedad.service.ts`  
+**Método usado:**
+
+```typescript
+darPropiedad(idPropiedad: number): Observable<Propiedad>
+// GET {apiUrl}/propiedades/{id}
+```
+
+### 5.2 `ReservaService`
+
+**Archivo:** `src/app/reserva/reserva.service.ts`  
+**Método usado:**
+
+```typescript
+obtenerReservas(id_propiedad: number): Observable<Reserva[]>
+// GET {apiUrl}/propiedades/{id}/reservas
+```
+
+### 5.3 `ZonaService`
+
+**Archivo:** `src/app/zona/zona.service.ts`  
+**Método usado:**
+
+```typescript
+obtenerZonasPropiedad(id_propiedad: number): Observable<any>
+// GET {apiUrl}/propiedades/{id}/zonas
+```
+
+### 5.4 `ElementoZonaService`
+
+**Archivo:** `src/app/elemento-zona/elemento-zona.service.ts`  
+**Método usado:**
+
+```typescript
+obtenerElementosZona(id_zona: number): Observable<ElementoZona[]>
+// GET {apiUrl}/zonas/{id}/elementos
+```
+
+---
+
+## 6. Enrutamiento
+
+**Archivo:** `src/app/app-routing.module.ts`
+
+```typescript
+{ path: 'propiedad/detalle/:id', component: PropiedadDetalleComponent, pathMatch: 'full' }
+```
+
+El parámetro `:id` es el identificador numérico de la propiedad. Se extrae en `ngOnInit` con:
+
+```typescript
+this.propiedadId = Number(this.route.snapshot.paramMap.get('id'));
+```
+
+---
+
+## 7. Template (Vista)
+
+**Archivo:** `src/app/propiedad/propiedad-detalle/propiedad-detalle.component.html`
+
+La plantilla maneja tres estados mutuamente excluyentes:
+
+```
+[cargando = true]  → Muestra spinner/mensaje "Cargando información de la propiedad..."
+[error != '']      → Muestra bloque de error con el mensaje
+[propiedad existe] → Muestra el contenido completo
+```
+
+### 7.1 Estructura de secciones
+
+```
+<app-encabezado>
+
+.detalle-container  (*ngIf="!cargando && !error && propiedad")
+  ├── button.volver-link          → Volver a mis propiedades
+  ├── .propiedad-header
+  │   ├── .icono-propiedad (bi-building)
+  │   ├── h1.propiedad-nombre
+  │   ├── p.propiedad-direccion
+  │   └── .badge-estado.activa   → "Activa"
+  ├── .card-seccion  (Información de la Propiedad)
+  │   └── .info-grid
+  │       ├── Propietario
+  │       ├── Contacto
+  │       ├── Ciudad
+  │       ├── Municipio
+  │       ├── Banco          (*ngIf banco)
+  │       └── Número de cuenta (*ngIf numero_cuenta)
+  ├── .card-seccion  (Reservas)
+  │   ├── Sin reservas [div] (*ngIf reservas.length === 0)
+  │   └── table.tabla-reservas (*ngIf reservas.length > 0)
+  │       └── <tr *ngFor="let reserva of reservas">
+  │           ├── nombre huésped
+  │           ├── fecha entrada (pipe date:'dd/MM/yyyy')
+  │           ├── fecha salida  (pipe date:'dd/MM/yyyy')
+  │           └── .badge-reserva [ngClass]="claseBadgeReserva(reserva)"
+  └── .card-seccion  (Zonas e Inventario)
+      ├── Sin zonas [div] (*ngIf zonas.length === 0)
+      └── .zonas-grid (*ngIf zonas.length > 0)
+          └── .zona-card *ngFor="let zona of zonas"
+              ├── .zona-header
+              │   ├── .zona-nombre
+              │   └── .zona-badge (etiquetaElementos)
+              ├── .zona-descripcion (*ngIf zona.descripcion)
+              ├── Sin elementos [div] (*ngIf zona.elementos.length === 0)
+              └── table.tabla-elementos (*ngIf zona.elementos.length > 0)
+                  └── <tr *ngFor="let el of zona.elementos">
+                      ├── nombre_elemento
+                      ├── .col-descripcion  (descripcion || '—')
+                      └── .cantidad-badge
+
+.detalle-container  (*ngIf="cargando")
+  └── .estado-mensaje  → "Cargando información de la propiedad..."
+
+.detalle-container  (*ngIf="error")
+  └── .estado-mensaje.error  → mensaje de error
+```
+
+---
+
+## 8. Estilos
+
+**Archivo:** `src/app/propiedad/propiedad-detalle/propiedad-detalle.component.css`
+
+| Clase / Selector          | Propósito                                                      |
+|---------------------------|----------------------------------------------------------------|
+| `.detalle-container`      | Contenedor principal centrado, max-width 900px                 |
+| `.volver-link`            | Botón de navegación hacia atrás, estilo enlace sin borde       |
+| `.propiedad-header`       | Flex row con título e ícono a la izquierda, badge a la derecha |
+| `.icono-propiedad`        | Cuadro de 48×48px con fondo azul claro y ícono del edificio    |
+| `.badge-estado.activa`    | Badge verde para propiedades activas                           |
+| `.badge-estado.inactiva`  | Badge rojo para propiedades inactivas                          |
+| `.card-seccion`           | Tarjeta blanca con borde, padding y sombra suave               |
+| `.info-grid`              | CSS Grid de 2 columnas para los datos de la propiedad          |
+| `.info-label / .info-value` | Par de etiqueta gris + valor oscuro en cada celda del grid   |
+| `.tabla-reservas`         | Tabla de reservas con cabeceras y filas alternas               |
+| `.badge-reserva`          | Base de los badges de estado de reserva                        |
+| `.badge-confirmada`       | Azul — reserva futura                                          |
+| `.badge-en-curso`         | Naranja — reserva activa hoy                                   |
+| `.badge-completada`       | Gris — reserva pasada                                          |
+| `.zonas-grid`             | Grid de tarjetas de zona (responsive)                          |
+| `.zona-card`              | Tarjeta individual de zona con borde y padding                 |
+| `.zona-badge`             | Chip con el conteo de elementos                                |
+| `.tabla-elementos`        | Tabla de inventario dentro de cada zona                        |
+| `.cantidad-badge`         | Badge circular con la cantidad del elemento                    |
+| `.estado-mensaje`         | Bloque centrado para estado de carga o error                   |
+| `.estado-mensaje.error`   | Variante roja para mensajes de error                           |
+
+---
+
+## 9. Comunicación con el Backend (Endpoints REST)
+
+| Método HTTP | Endpoint                                  | Servicio               | Uso en el componente         |
+|-------------|-------------------------------------------|------------------------|------------------------------|
+| `GET`       | `/propiedades/{id}`                       | `PropiedadService`     | `cargarPropiedad()`          |
+| `GET`       | `/propiedades/{id}/reservas`              | `ReservaService`       | `cargarReservas()`           |
+| `GET`       | `/propiedades/{id}/zonas`                 | `ZonaService`          | `cargarZonas()` (1er paso)   |
+| `GET`       | `/zonas/{zonaId}/elementos`               | `ElementoZonaService`  | `cargarZonas()` (forkJoin)   |
+
+La URL base se configura en `src/environments/environment.ts` bajo la clave `apiUrl`.
+
+---
+
+## 10. Pruebas E2E — Cypress
+
+**Archivo:** `cypress/e2e/propiedad-detalle.cy.ts`
+
+### 10.1 Estrategia general
+
+- Se usan **interceptores de red** (`cy.intercept`) para aislar el componente de la API real.
+- La autenticación se simula colocando un token en `sessionStorage` antes de montar la vista (`onBeforeLoad`).
+- Se define una función auxiliar `interceptBase()` que configura los tres interceptores básicos (propiedad, reservas vacías, zonas vacías) para simplificar los bloques `beforeEach`.
+- Cada grupo de pruebas (`describe`) cubre un área funcional independiente.
+
+### 10.2 Datos mock reutilizados
+
+| Variable            | Descripción                                              |
+|---------------------|----------------------------------------------------------|
+| `propiedadMock`     | Objeto de propiedad completo con banco y número de cuenta|
+| `reservaFuturaMock` | Reserva con fechas > hoy (estado: Confirmada)            |
+| `reservaPasadaMock` | Reserva con fechas < hoy (estado: Completada)            |
+| `zonaMock`          | Zona con `nombre_zona: 'COCINA'`                         |
+| `elementosMock`     | Array de 2 elementos: `Estufa` (x1) y `Sillas` (x4)     |
+
+### 10.3 Suites de prueba
+
+#### Suite 1 — `Información general` (8 pruebas)
+
+| # | Descripción                                             | Selector clave                |
+|---|--------------------------------------------------------|-------------------------------|
+| 1 | Muestra el nombre de la propiedad como título           | `h1.propiedad-nombre`         |
+| 2 | Muestra dirección, municipio y ciudad en el encabezado  | `p.propiedad-direccion`       |
+| 3 | Muestra el badge "Activa"                               | `.badge-estado.activa`        |
+| 4 | Muestra el propietario en el grid de información        | `.info-label` + `.info-value` |
+| 5 | Muestra el número de contacto                           | `.info-label` + `.info-value` |
+| 6 | Muestra la ciudad en el grid de información             | `.info-label` + `.info-value` |
+| 7 | Muestra el municipio en el grid de información          | `.info-label` + `.info-value` |
+| 8 | Muestra el banco cuando está presente                   | `.info-label` + `.info-value` |
+| 9 | Muestra el número de cuenta cuando está presente        | `.info-label` + `.info-value` |
+
+#### Suite 2 — `Estado de carga` (1 prueba)
+
+| # | Descripción                                                       | Notas                                     |
+|---|-------------------------------------------------------------------|-------------------------------------------|
+| 1 | Muestra "Cargando..." mientras la API no responde, luego lo oculta| Usa `res.setDelay(500)` en el interceptor |
+
+#### Suite 3 — `Estado de error` (2 pruebas)
+
+| # | Descripción                                              | HTTP mock       |
+|---|----------------------------------------------------------|-----------------|
+| 1 | Muestra mensaje de error cuando la API retorna 500       | `statusCode 500`|
+| 2 | No muestra `.propiedad-header` cuando hay error          | `statusCode 500`|
+
+#### Suite 4 — `Reservas` (6 pruebas)
+
+| # | Descripción                                                    | Mock utilizado        |
+|---|----------------------------------------------------------------|-----------------------|
+| 1 | Muestra mensaje vacío cuando no hay reservas                   | `[]`                  |
+| 2 | Muestra la tabla cuando existen reservas                       | `[reservaFuturaMock]` |
+| 3 | Muestra el nombre del huésped en la tabla                      | `[reservaFuturaMock]` |
+| 4 | Badge "Confirmada" para reserva futura                         | `[reservaFuturaMock]` |
+| 5 | Badge "Completada" para reserva pasada                         | `[reservaPasadaMock]` |
+| 6 | Badge "En curso" para reserva activa hoy                       | Fechas dinámicas      |
+| 7 | Muestra múltiples reservas en la tabla                         | `[futura, pasada]`    |
+
+#### Suite 5 — `Zonas e inventario` (8 pruebas)
+
+| # | Descripción                                                   | Mock utilizado               |
+|---|---------------------------------------------------------------|------------------------------|
+| 1  | Mensaje vacío cuando no hay zonas                            | `zonas: []`                  |
+| 2  | Muestra el grid cuando existe al menos una zona              | `[zonaMock]` + elementos     |
+| 3  | Formatea nombre de zona (guiones bajos → espacios)           | `nombre_zona: 'COCINA'`      |
+| 4  | Muestra la descripción de la zona                            | `zonaMock.descripcion`       |
+| 5  | Badge con conteo de elementos de la zona                     | `elementosMock` (2 items)    |
+| 6  | Tabla de elementos con filas correctas                       | `elementosMock`              |
+| 7  | Muestra cantidad de cada elemento                            | `elementosMock[0].cantidad`  |
+| 8  | "Sin elementos registrados" cuando zona tiene arreglo vacío  | `elementos: []`              |
+| 9  | Muestra `—` cuando descripción de elemento está vacía        | `descripcion: ''`            |
+
+#### Suite 6 — `Navegación` (2 pruebas)
+
+| # | Descripción                                              |
+|---|----------------------------------------------------------|
+| 1 | Muestra botón "Volver a mis propiedades"                  |
+| 2 | Navega a `/propiedades` al hacer clic en volver           |
+
+### 10.4 Cobertura total: 36 pruebas E2E
+
+---
+
+## 11. Diagrama de Flujo de Datos
+
+```
+Ruta: /propiedad/detalle/:id
+         │
+         ▼
+  PropiedadDetalleComponent (ngOnInit)
+         │
+         ├──► PropiedadService.darPropiedad(id)
+         │         │
+         │         └── GET /propiedades/{id}
+         │               └── propiedad: Propiedad
+         │
+         ├──► ReservaService.obtenerReservas(id)
+         │         │
+         │         └── GET /propiedades/{id}/reservas
+         │               └── reservas: Reserva[]
+         │
+         └──► ZonaService.obtenerZonasPropiedad(id)
+                   │
+                   └── GET /propiedades/{id}/zonas
+                         └── zonas: any[]
+                               │
+                               └── forkJoin (por cada zona)
+                                     └── ElementoZonaService.obtenerElementosZona(zona.id)
+                                           └── GET /zonas/{id}/elementos
+                                                 └── elementos: ElementoDetalle[]
+                                                       └── zonas: ZonaDetalle[]
+```
+
+---
+
+## 12. Consideraciones de Seguridad
+
+- El componente está protegido por el **AuthGuard** y el **AuthInterceptor** del módulo `guards/` e `interceptors/`, que verifican el token de sesión en `sessionStorage` antes de activar la ruta y adjuntan el token como cabecera `Authorization` en cada request HTTP.
+- No se exponen datos sensibles en logs ni en el DOM más allá de lo necesario para la vista.
+- Los datos del banco y número de cuenta se renderizan únicamente si están presentes (`*ngIf`), siguiendo el principio de mínima exposición.
