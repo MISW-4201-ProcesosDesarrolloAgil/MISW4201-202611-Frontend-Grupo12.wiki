@@ -1705,3 +1705,15 @@ Ruta: /propiedad/detalle/:id
 - El componente está protegido por el **AuthGuard** y el **AuthInterceptor** del módulo `guards/` e `interceptors/`, que verifican el token de sesión en `sessionStorage` antes de activar la ruta y adjuntan el token como cabecera `Authorization` en cada request HTTP.
 - No se exponen datos sensibles en logs ni en el DOM más allá de lo necesario para la vista.
 - Los datos del banco y número de cuenta se renderizan únicamente si están presentes (`*ngIf`), siguiendo el principio de mínima exposición.
+
+## Evidencia de Prueba
+
+Se implementó prueba E2E para validar la HU de listado:
+
+- **Archivo:** `cypress/e2e/propiedad-detalle.cy.ts`
+- **Escenarios validados:**
+	- Información general
+	- Estado de carga
+	- Estado de error
+	- Zonas e inventario
+<img width="762" height="763" alt="image" src="https://github.com/user-attachments/assets/97e5b5ef-f474-4abf-8459-d103a9d16a19" />
