@@ -93,7 +93,14 @@ Verificación de calidad previa al Pull Request | Desarrollador | Antes de envia
 
 [Daily Meeting 2](https://drive.google.com/file/d/1MG0SSN-ODDSmY8pPkrLMpJIxRGFEsDK6/view?usp=sharing)
 
+## Demo Sprint 2
+[Presentación](https://www.canva.com/design/DAHDLRX2OCM/ZzaxYfSbR068ut7orM3pKw/edit?utm_content=DAHDLRX2OCM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
+[Grabación Demo](https://uniandes-my.sharepoint.com/personal/f_gomezs_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Ff%5Fgomezs%5Funiandes%5Fedu%5Fco%2FDocuments%2FMISO%2F2026%2D1%2FDemo02%5F12%2Ewebm&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ed7313f7c%2D944c%2D4cb6%2Dbb7c%2D86f019895119)
+
+
 ## Retrospectiva Sprint 2
 
 [Link Retrospectiva](https://miro.com/app/board/uXjVG1LLnUQ=/)
+
 [Grabacion](https://drive.google.com/file/d/1-1T9GTR9kyQsLHJxvJVekIxV9hc22biv/view?usp=sharing)
